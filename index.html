@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Bizim Hikayemiz 💗</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:linear-gradient(to bottom,#ffe1ec,#fff7fa);
+overflow-x:hidden;
+color:#5c4b52;
+}
+
+/* LOADING */
+
+#loading{
+position:fixed;
+inset:0;
+background:linear-gradient(to bottom,#ffdbe7,#fff7fa);
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+z-index:999999;
+transition:1s;
+}
+
+#loading h1{
+margin-top:20px;
+color:#ff5f94;
+}
+
+.loader-heart{
+font-size:5rem;
+animation:pulse 1s infinite;
+}
+
+@keyframes pulse{
+50%{
+transform:scale(1.2);
+}
+}
+
+/* HEARTS */
+
+.hearts span{
+position:fixed;
+bottom:-100px;
+font-size:22px;
+animation:float 10s linear infinite;
+opacity:0.7;
+}
+
+@keyframes float{
+to{
+transform:translateY(-120vh);
+opacity:0;
+}
+}
+
+/* HEADER */
+
+header{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+text-align:center;
+padding:20px;
+}
+
+header h1{
+font-size:4rem;
+color:#ff5f94;
+margin-bottom:20px;
+}
+
+header p{
+max-width:650px;
+line-height:1.8;
+font-size:1.2rem;
+}
+
+/* SPOTIFY */
+
+.spotify{
+background:white;
+width:340px;
+margin-top:35px;
+padding:20px;
+border-radius:25px;
+box-shadow:0 10px 25px rgba(255,105,150,0.2);
+}
+
+.spotify-top{
+display:flex;
+gap:15px;
+align-items:center;
+}
+
+.spotify-top img{
+width:85px;
+height:85px;
+object-fit:cover;
+border-radius:15px;
+}
+
+.song{
+font-size:1.1rem;
+font-weight:600;
+}
+
+.artist{
+color:gray;
+margin-top:5px;
+font-size:0.9rem;
+}
+
+.bar{
+margin-top:20px;
+height:6px;
+background:#ffd3e1;
+border-radius:20px;
+overflow:hidden;
+}
+
+.bar span{
+display:block;
+width:65%;
+height:100%;
+background:#ff5f94;
+}
+
+/* TITLES */
+
+.title{
+text-align:center;
+font-size:2.5rem;
+color:#ff5f94;
+margin-bottom:50px;
+}
+
+/* COUNTER */
+
+.counter{
+background:white;
+padding:50px;
+max-width:700px;
+margin:auto;
+border-radius:30px;
+text-align:center;
+box-shadow:0 10px 25px rgba(255,105,150,0.15);
+}
+
+.counter h2{
+font-size:4rem;
+color:#ff5f94;
+margin-bottom:15px;
+}
+
+/* GALLERY */
+
+.gallery{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:25px;
+padding:80px 10%;
+}
+
+.card{
+background:white;
+padding:15px;
+border-radius:25px;
+box-shadow:0 10px 25px rgba(255,105,150,0.15);
+transition:0.4s;
+}
+
+.card:hover{
+transform:translateY(-10px);
+}
+
+.card img{
+width:100%;
+height:320px;
+object-fit:cover;
+border-radius:20px;
+}
+
+.card textarea{
+width:100%;
+margin-top:15px;
+border:none;
+resize:none;
+outline:none;
+text-align:center;
+font-size:1rem;
+color:#5c4b52;
+}
+
+/* FILM */
+
+.film{
+overflow:hidden;
+padding:80px 0;
+}
+
+.track{
+display:flex;
+gap:25px;
+width:max-content;
+animation:scroll 20s linear infinite;
+}
+
+.track img{
+width:260px;
+height:360px;
+object-fit:cover;
+border-radius:20px;
+box-shadow:0 10px 25px rgba(255,105,150,0.2);
+}
+
+@keyframes scroll{
+to{
+transform:translateX(-50%);
+}
+}
+
+/* GAME */
+
+.game-section{
+padding:80px 10%;
+}
+
+.game{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:25px;
+max-width:700px;
+margin:auto;
+}
+
+.hole{
+background:#ffd7e5;
+height:170px;
+border-radius:50%;
+position:relative;
+overflow:hidden;
+cursor:pointer;
+}
+
+.head{
+position:absolute;
+width:120px;
+left:50%;
+transform:translateX(-50%);
+bottom:-130px;
+transition:0.3s;
+}
+
+.hole.active .head{
+bottom:10px;
+}
+
+#score{
+text-align:center;
+font-size:2rem;
+margin-top:30px;
+color:#ff5f94;
+}
+
+/* LETTER */
+
+.letter-box{
+padding:80px 10%;
+}
+
+.letter{
+background:white;
+max-width:600px;
+margin:auto;
+padding:40px;
+border-radius:30px;
+text-align:center;
+cursor:pointer;
+box-shadow:0 10px 25px rgba(255,105,150,0.15);
+transition:0.4s;
+}
+
+.letter:hover{
+transform:scale(1.03);
+}
+
+/* BUTTON */
+
+.music-btn{
+position:fixed;
+right:20px;
+bottom:20px;
+width:70px;
+height:70px;
+border:none;
+border-radius:50%;
+background:#ff5f94;
+color:white;
+font-size:1.7rem;
+cursor:pointer;
+box-shadow:0 10px 20px rgba(0,0,0,0.15);
+z-index:999;
+}
+
+/* FOOTER */
+
+footer{
+padding:40px;
+text-align:center;
+color:#987883;
+}
+
+@media(max-width:768px){
+
+header h1{
+font-size:2.8rem;
+}
+
+.title{
+font-size:2rem;
+}
+
+.game{
+grid-template-columns:repeat(2,1fr);
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- LOADING -->
+
+<div id="loading">
+
+<div class="loader-heart">💗</div>
+
+<h1>Senin İçin Yükleniyor...</h1>
+
+</div>
+
+<!-- HEARTS -->
+
+<div class="hearts">
+
+<span style="left:10%; animation-delay:0s;">💗</span>
+<span style="left:25%; animation-delay:2s;">💖</span>
+<span style="left:40%; animation-delay:4s;">💕</span>
+<span style="left:60%; animation-delay:1s;">💞</span>
+<span style="left:75%; animation-delay:3s;">💓</span>
+
+</div>
+
+<!-- HEADER -->
+
+<header>
+
+<h1>Bizim Hikayemiz</h1>
+
+<p>
+Seninle başlayan her şey hayatımın en güzel tesadüfü oldu.
+Bu siteyi sadece sana özel hazırladım 💗
+</p>
+
+<!-- SPOTIFY -->
+
+<div class="spotify">
+
+<div class="spotify-top">
+
+<img src="spotify.jpg">
+
+<div>
+
+<div class="song">
+İnadına Aşk
+</div>
+
+<div class="artist">
+Gökhan Türkmen
+</div>
+
+</div>
+
+</div>
+
+<div class="bar">
+<span></span>
+</div>
+
+</div>
+
+</header>
+
+<!-- COUNTER -->
+
+<section style="padding:80px 10%;">
+
+<h2 class="title">
+Biz Ne Kadardır Biziz?
+</h2>
+
+<div class="counter">
+
+<h2 id="days">
+0
+</h2>
+
+<p>
+24.12.2025 tarihinden beri geçen gün 💗
+</p>
+
+</div>
+
+</section>
+
+<!-- GALLERY -->
+
+<section>
+
+<h2 class="title">
+Anılarımız
+</h2>
+
+<div class="gallery">
+
+<div class="card">
+
+<img src="foto1.jpg">
+
+<textarea rows="3">
+Buraya yazı yaz
+</textarea>
+
+</div>
+
+<div class="card">
+
+<img src="foto2.jpg">
+
+<textarea rows="3">
+Buraya yazı yaz
+</textarea>
+
+</div>
+
+<div class="card">
+
+<img src="foto3.jpg">
+
+<textarea rows="3">
+Buraya yazı yaz
+</textarea>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- FILM -->
+
+<section>
+
+<h2 class="title">
+Bizden Kareler 🎞️
+</h2>
+
+<div class="film">
+
+<div class="track">
+
+<img src="film1.jpg">
+<img src="film2.jpg">
+<img src="film3.jpg">
+<img src="film4.jpg">
+<img src="film5.jpg">
+
+<img src="film1.jpg">
+<img src="film2.jpg">
+<img src="film3.jpg">
+<img src="film4.jpg">
+<img src="film5.jpg">
+
+</div>
+
+</div>
+
+</section>
+
+<!-- GAME -->
+
+<section class="game-section">
+
+<h2 class="title">
+Beni Dövme Oyunu 😭
+</h2>
+
+<div class="game">
+
+<div class="hole">
+<img src="kafa.png" class="head">
+</div>
+
+<div class="hole">
+<img src="kafa.png" class="head">
+</div>
+
+<div class="hole">
+<img src="kafa.png" class="head">
+</div>
+
+<div class="hole">
+<img src="kafa.png" class="head">
+</div>
+
+<div class="hole">
+<img src="kafa.png" class="head">
+</div>
+
+<div class="hole">
+<img src="kafa.png" class="head">
+</div>
+
+</div>
+
+<div id="score">
+Puan: 0
+</div>
+
+</section>
+
+<!-- LETTER -->
+
+<section class="letter-box">
+
+<h2 class="title">
+Bana Tıkla 💌
+</h2>
+
+<div class="letter" onclick="openLetter()">
+
+<div id="letterText">
+
+Tıkla ve aç 😄
+
+</div>
+
+</div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+made with love 💗
+
+</footer>
+
+<!-- MUSIC -->
+
+<audio id="music" loop>
+
+<source src="music.mp3" type="audio/mp3">
+
+</audio>
+
+<button class="music-btn" onclick="toggleMusic()">
+
+♫
+
+</button>
+
+<script>
+
+/* LOADING */
+
+window.onload = () => {
+
+setTimeout(() => {
+
+document.getElementById("loading").style.opacity = "0";
+
+setTimeout(() => {
+
+document.getElementById("loading").style.display = "none";
+
+},1000);
+
+},2000);
+
+};
+
+/* MUSIC */
+
+const music = document.getElementById("music");
+
+function toggleMusic(){
+
+if(music.paused){
+
+music.play();
+
+}else{
+
+music.pause();
+
+}
+
+}
+
+/* COUNTER */
+
+const startDate = new Date("2025-12-24");
+
+const today = new Date();
+
+const diff = today - startDate;
+
+const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+
+document.getElementById("days").innerText = days;
+
+/* LETTER */
+
+function openLetter(){
+
+document.getElementById("letterText").innerHTML = `
+<h2 style="color:#ff5f94; margin-bottom:20px;">
+Sana Bir Şey Söylemek İstiyorum
+</h2>
+
+<p style="line-height:2;">
+Seni gören herkesin kör olmasını dileyeceğim kadar güzelsin 💗
+</p>
+`;
+
+}
+
+/* GAME */
+
+const holes = document.querySelectorAll(".hole");
+
+let score = 0;
+
+function randomHole(){
+
+holes.forEach(hole => {
+
+hole.classList.remove("active");
+
+});
+
+const random = Math.floor(Math.random() * holes.length);
+
+holes[random].classList.add("active");
+
+setTimeout(() => {
+
+holes[random].classList.remove("active");
+
+},800);
+
+}
+
+setInterval(randomHole,1000);
+
+holes.forEach(hole => {
+
+hole.addEventListener("click", () => {
+
+if(hole.classList.contains("active")){
+
+score++;
+
+document.getElementById("score").innerText = "Puan: " + score;
+
+hole.classList.remove("active");
+
+}
+
+});
+
+});
+
+</script>
+
+</body>
+</html>
